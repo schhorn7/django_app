@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="bg-blue-700 text-white shadow-lg">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap gap-4 items-center justify-between">
+            <a href="{% url 'home' %}" class="text-xl font-bold">🎓 School System</a>
+            <div class="flex flex-wrap gap-3 text-sm">
+                <a href="{% url 'student_register' %}" class="hover:bg-blue-600 px-3 py-1 rounded">Register Student</a>
+                <a href="{% url 'student_list' %}" class="hover:bg-blue-600 px-3 py-1 rounded">Students</a>
+                <a href="{% url 'course_register' %}" class="hover:bg-blue-600 px-3 py-1 rounded">Register Course</a>
+                <a href="{% url 'course_list' %}" class="hover:bg-blue-600 px-3 py-1 rounded">Courses</a>
+                <a href="{% url 'enroll_student' %}" class="hover:bg-blue-600 px-3 py-1 rounded">Enroll Student</a>
+                <a href="{% url 'course_students' %}" class="hover:bg-blue-600 px-3 py-1 rounded">Course Students</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Messages -->
+    <div class="max-w-6xl mx-auto px-4 mt-4">
+        {% for message in messages %}
+        <div class="bg-green-100 border border-green-400 text-green-800 px-4 py-3 rounded mb-3">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Content -->
+    <main class="max-w-6xl mx-auto px-4 py-6">
+        {% block content %}{% endblock %}
+    </main>
+
+</body>
+
+</html>
